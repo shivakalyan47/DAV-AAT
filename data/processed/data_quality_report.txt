@@ -1,0 +1,16 @@
+BENGALURU AQI DATA QUALITY & PREPROCESSING REPORT
+==================================================
+
+Initial Records: 16,440
+Processed Records: 16,440
+Active Monitoring Stations: 15
+Temporal Range: 2022-01-01 to 2024-12-31
+Bengaluru Mean AQI: 107.8
+
+PIPELINE EXECUTION AUDIT:
+1. Column name standardization and canonical alias resolution completed.
+2. Rectified 15 negative sensor zero-drift values to NaN.
+3. Imputed 207 missing sensor observations using station forward-fill and spatial medians.
+4. Corrected 1 physically inconsistent PM10 < PM2.5 records (enforced PM10 >= PM2.5 * 1.35).
+5. Calculated CPCB Sub-Indices for all monitored pollutants; derived overall AQI and prominent pollutants.
+6. Engineered temporal dimensions (year, month, season, weekend flag, year_month) and PM2.5/PM10 particulate ratio.
